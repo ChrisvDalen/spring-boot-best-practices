@@ -41,13 +41,13 @@ services:
 
   # ── PostgreSQL ────────────────────────────────────────────────────────────────
   db:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_DB: bestpractices
       POSTGRES_USER: ${DB_USERNAME:-appuser}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     ports:
       - "5432:5432"
     healthcheck:
@@ -59,7 +59,7 @@ services:
 
   # ── RabbitMQ ──────────────────────────────────────────────────────────────────
   rabbitmq:
-    image: rabbitmq:3.13-management-alpine
+    image: rabbitmq:4.4-management-alpine
     ports:
       - "5672:5672"    # AMQP
       - "15672:15672"  # Management UI → http://localhost:15672 (guest/guest)
@@ -78,7 +78,7 @@ services:
 
   # ── Redis ─────────────────────────────────────────────────────────────────────
   redis:
-    image: redis:7-alpine
+    image: redis:8.12-alpine
     command: >
       redis-server
       --maxmemory 256mb
@@ -105,7 +105,7 @@ services:
 
   # ── Prometheus (metrics scraping) ─────────────────────────────────────────────
   prometheus:
-    image: prom/prometheus:v2.52.0
+    image: prom/prometheus:v3.17.0
     profiles: ["monitoring"]
     ports:
       - "9090:9090"  # UI → http://localhost:9090
@@ -121,7 +121,7 @@ services:
 
   # ── Grafana (dashboards) ──────────────────────────────────────────────────────
   grafana:
-    image: grafana/grafana:10.4.3
+    image: grafana/grafana:13.4.1
     profiles: ["monitoring"]
     ports:
       - "3000:3000"  # UI → http://localhost:3000 (admin/admin)
