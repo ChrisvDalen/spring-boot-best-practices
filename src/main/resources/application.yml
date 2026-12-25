@@ -56,7 +56,7 @@ spring:
         retry:
           enabled: true
           initial-interval: 1s
-          max-attempts: 3
+          max-retries: 2   # 3 attempts in total
           multiplier: 2.0
 
   # --- Redis ---
@@ -83,7 +83,7 @@ management:
       show-details: when_authorized
       show-components: when_authorized
     prometheus:
-      enabled: true
+      access: unrestricted
   metrics:
     tags:
       # Tag every metric with the application name for multi-service Grafana dashboards
@@ -96,9 +96,9 @@ management:
     # Sample 10 % of requests in production; override to 1.0 locally for full traces
     sampling:
       probability: ${TRACING_SAMPLE_RATE:0.1}
-  zipkin:
-    tracing:
-      endpoint: ${ZIPKIN_ENDPOINT:http://localhost:9411/api/v2/spans}
+    export:
+      zipkin:
+        endpoint: ${ZIPKIN_ENDPOINT:http://localhost:9411/api/v2/spans}
 
 # --- App info (exposed via /actuator/info) ---
 info:

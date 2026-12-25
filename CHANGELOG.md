@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- Upgraded to Spring Boot 4.2.1, Java 25, springdoc 3.3.1 and Resilience4j 2.4.0 (Boot 4 starter)
+- Updated container images: Temurin 25, PostgreSQL 18, RabbitMQ 4.4, Redis 8.12, Prometheus 3.17, Grafana 13.4
+
 ### Added
 - Initial project scaffold with Spring Boot 3.2 and Java 21
 - User CRUD REST API (`/api/v1/users`) with pagination

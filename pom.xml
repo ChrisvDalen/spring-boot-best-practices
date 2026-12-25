@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.2.0</version>
+        <version>4.2.1</version>
         <relativePath/>
     </parent>
 
@@ -18,8 +18,8 @@
     <description>Overkill enterprise Spring Boot reference with queues, outbox, circuit breakers, distributed cache, tracing, and more</description>
 
     <properties>
-        <java.version>21</java.version>
-        <springdoc.version>3.2.1</springdoc.version>
+        <java.version>25</java.version>
+        <springdoc.version>3.3.1</springdoc.version>
         <resilience4j.version>2.4.0</resilience4j.version>
     </properties>
 
@@ -61,6 +61,12 @@
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- Boot 4 moved the /h2-console auto-configuration to its own module -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-h2console</artifactId>
             <scope>runtime</scope>
         </dependency>
         <!-- PostgreSQL for docker/prod -->
@@ -127,11 +133,17 @@
             <groupId>io.zipkin.reporter2</groupId>
             <artifactId>zipkin-reporter-brave</artifactId>
         </dependency>
+        <!-- Boot 4 moved the tracing + Zipkin auto-configuration to this starter -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-zipkin</artifactId>
+        </dependency>
 
         <!-- ===== RESILIENCE4J — circuit breaker / retry / rate-limiter / bulkhead ===== -->
         <dependency>
             <groupId>io.github.resilience4j</groupId>
-            <artifactId>resilience4j-spring-boot3</artifactId>
+            <artifactId>resilience4j-spring-boot4</artifactId>
+            <version>${resilience4j.version}</version>
         </dependency>
         <!-- AOP proxy support required for Resilience4j annotations -->
         <dependency>
@@ -246,6 +258,19 @@
                     <layers>
                         <enabled>true</enabled>
                     </layers>
+                </configuration>
+            </plugin>
+            <!-- JDK 23+ no longer runs annotation processors found on the classpath implicitly -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
         </plugins>
